@@ -57,6 +57,12 @@ tdd-plus visual ...        # 等价于 ui-visual-gate ...
 
 ## 怎么读结果
 
+先看错在哪一层——**逻辑错**还是**视觉错**，照着那一层改：
+
+- **逻辑错**：`logic.status === "fail"`（看 `logic.counts.failed` / `logic.tail`）→ 改代码逻辑，把红测试跑绿。
+- **视觉错**：`logic` 全绿但 `visual.status === "fail"` 或 `visual.issues` > 0 → 逻辑没问题，改界面/样式/布局（按 issue 的 `code`：透底 `SURFACE_*`、被盖 `HIT_OUTSIDE`、看不清 `LOW_CONTRAST`、报错 `PAGE_ERROR`/`CONSOLE_ERROR`、步骤走不通 `STEP_FAILED`）。
+- 两层可以同时红——分别处理，再重跑。`verdict` 只有在两层都 pass 且你看过图后才是真通过。
+
 1. `logic.status === "pass"`：项目测试通过（`counts` 里看 passed / failed / skipped）。
 2. `visual.status === "pass"`，0 issue；每个 check 的 `info` 看数字：
    - `bgAlpha` 必须 = 1（`SURFACE_NOT_OPAQUE` / `SURFACE_MAYBE_TRANSPARENT` 都是透底）

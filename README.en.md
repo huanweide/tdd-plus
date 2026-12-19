@@ -4,6 +4,8 @@
 
 > The repo, CLI and skill are all named `tdd-plus` (GitHub and npm don't allow `+`); `TDD++` is the brand spelling.
 
+> **In one sentence:** TDD++ = TDD's **logic proof** + **visual judgment** (deterministic browser checks + your eyes on every screenshot). The report tells you whether this is a **logic error** or a **visual error** — fix that layer.
+
 A skill for coding agents (Claude Code · Cursor · Codex · DSH …). One command runs three layers of acceptance: your project's own tests, a real browser, and your own eyes. Only when all three pass may the agent say "done".
 
 `MIT` · `Node ≥ 18` · `system Chrome / Edge` · `npx skills add huanweide/tdd-plus`
@@ -13,7 +15,7 @@ A skill for coding agents (Claude Code · Cursor · Codex · DSH …). One comma
 | Bad example: unit tests green, drawer still broken | Good example: unit tests green, drawer actually fine |
 |---|---|
 | ![bad](docs/assets/fixture-bad.png) | ![good](docs/assets/fixture-good.png) |
-| Logic layer 2/2 passed. Pixel layer, 2.3 s: `SURFACE_MAYBE_TRANSPARENT` + `LOW_CONTRAST` (background alpha 0.03) | Logic layer 2/2 passed. Pixel layer, 2.2 s: 0 issues |
+| Logic layer 2/2 passed. Pixel layer, 2.3 s: `SURFACE_MAYBE_TRANSPARENT` + `LOW_CONTRAST` (background alpha 0.03) | Logic layer 2/2 passed. Pixel layer, 2.3 s: 0 issues |
 
 ## What it does
 
@@ -97,9 +99,11 @@ A steps file (`tdd-plus.steps.json`) looks like:
 
 ## Relationship to TDD
 
+**TDD++ = TDD's logic proof + visual judgment (deterministic browser checks + your eyes).** TDD says "the logic is right"; TDD++ also says whether "the visuals are right", and one report names the failing layer — **logic error** → fix the code, **visual error** → fix the UI. No guessing.
+
 Borrowed, with thanks: red→green→refactor from TDD, browser driving from Playwright, and [poteto](https://github.com/poteto)'s idea of generating a project-local verification skill.
 
-Three differences:
+What it adds on top of TDD:
 
 1. **One command, one report**: test results, browser checks and the screenshot list side by side.
 2. **It asks "is it visible?"**: deterministic checks on container opacity, hit ratio and text contrast — exactly what jsdom tests cannot see.
@@ -109,8 +113,8 @@ Three differences:
 
 | Case | Logic layer | Pixel layer | Verdict |
 |---|---|---|---|
-| demo · good.html | 477 ms · 2 passed | 2.2 s · 1 shot · 0 issues | pass (2.7 s) |
-| demo · bad.html | 510 ms · 2 passed | 2.3 s · 1 shot · 2 issues (`SURFACE_MAYBE_TRANSPARENT` + `LOW_CONTRAST`) | fail — with logic tests all green (2.8 s) |
+| demo · good.html | 502 ms · 2 passed | 2.3 s · 1 shot · 0 issues | pass (2.8 s) |
+| demo · bad.html | 513 ms · 2 passed | 2.3 s · 1 shot · 2 issues (`SURFACE_MAYBE_TRANSPARENT` + `LOW_CONTRAST`) | fail — with logic tests all green (2.8 s) |
 | Real project re-check (Next page) | 2.1 s · 9 passed (subset) | 8.7 s · 3 shots · 0 issues | pass |
 
 ![benchmark](docs/assets/benchmark.svg)

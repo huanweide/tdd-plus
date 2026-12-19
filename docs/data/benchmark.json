@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T14:24:21.071Z",
+  "generatedAt": "2026-12-19T14:44:34.757Z",
   "env": {
     "node": "v24.15.0",
     "platform": "Windows_NT 10.0.26100",
@@ -9,19 +9,19 @@
     {
       "name": "demo · good.html",
       "exitCode": 0,
-      "wallMs": 2777,
-      "totalMs": 2719,
+      "wallMs": 2841,
+      "totalMs": 2776,
       "verdict": "pass",
       "logic": {
         "status": "pass",
-        "ms": 477,
+        "ms": 502,
         "passed": 2,
         "failed": 0,
         "line": "tests 2 · pass 2 · fail 0 · skipped 0"
       },
       "visual": {
         "status": "pass",
-        "ms": 2241,
+        "ms": 2272,
         "shots": 1,
         "issues": 0,
         "warnings": 0,
@@ -32,24 +32,24 @@
           "texts": 8
         }
       },
-      "shot": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\tdd-plus-bench-OBoADp\\good\\shots\\1280x720-drawer.png"
+      "shot": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\tdd-plus-bench-gXkwRe\\good\\shots\\1280x720-drawer.png"
     },
     {
       "name": "demo · bad.html",
       "exitCode": 1,
-      "wallMs": 2863,
-      "totalMs": 2801,
+      "wallMs": 2840,
+      "totalMs": 2778,
       "verdict": "fail",
       "logic": {
         "status": "pass",
-        "ms": 510,
+        "ms": 513,
         "passed": 2,
         "failed": 0,
         "line": "tests 2 · pass 2 · fail 0 · skipped 0"
       },
       "visual": {
         "status": "fail",
-        "ms": 2287,
+        "ms": 2262,
         "shots": 1,
         "issues": 2,
         "warnings": 0,
@@ -63,7 +63,7 @@
           "texts": 8
         }
       },
-      "shot": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\tdd-plus-bench-OBoADp\\bad\\shots\\1280x720-drawer.png"
+      "shot": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\tdd-plus-bench-gXkwRe\\bad\\shots\\1280x720-drawer.png"
     }
   ],
   "liveRun": {

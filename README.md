@@ -4,6 +4,8 @@
 
 > 仓库、命令、skill 名都叫 `tdd-plus`（GitHub 与 npm 名称不允许 `+`）；`TDD++` 是它的品牌写法。
 
+> **一句话**：TDD++ = TDD 的**逻辑判断证明** ＋ **视觉判断**（像素程序 + 人眼看图）。结果会直接告诉你这次是**逻辑错**还是**视觉错**，照着那一层改就行。
+
 一个给 coding agent（Claude Code · Cursor · Codex · DSH …）的 skill：一条命令跑三层验收 —— 你项目自己的测试、一个真浏览器、你自己的眼睛。三层都过了，才准说「修好了」。
 
 `MIT` · `Node ≥ 18` · `系统 Chrome / Edge` · `npx skills add huanweide/tdd-plus`
@@ -13,7 +15,7 @@
 | 坏样例：单测全绿，抽屉是坏的 | 好样例：单测全绿，抽屉也是好的 |
 |---|---|
 | ![bad](docs/assets/fixture-bad.png) | ![good](docs/assets/fixture-good.png) |
-| 逻辑层 2/2 通过。像素层 2.3 秒：`SURFACE_MAYBE_TRANSPARENT` + `LOW_CONTRAST`（底色不透明度 0.03） | 逻辑层 2/2 通过。像素层 2.2 秒：0 issue |
+| 逻辑层 2/2 通过。像素层 2.3 秒：`SURFACE_MAYBE_TRANSPARENT` + `LOW_CONTRAST`（底色不透明度 0.03） | 逻辑层 2/2 通过。像素层 2.3 秒：0 issue |
 
 ## 它做什么
 
@@ -97,9 +99,11 @@ tdd-plus               # 逻辑层 → 像素层 → 报告 + 待看图清单
 
 ## 和 TDD 的关系
 
+**TDD++ = TDD 的逻辑判断证明 ＋ 视觉判断（像素程序 + 人眼）。** TDD 说「逻辑对」；TDD++ 还会说「视觉对不对」，一份结果直接标出这次是**逻辑错**还是**视觉错**——逻辑错改代码，视觉错改界面，不用两头猜。
+
 先承认借来的东西：TDD 的红→绿→重构、Playwright 的浏览器驱动、[poteto](https://github.com/poteto) 的「给项目生成专属验证 skill」思路。
 
-不同只有三点：
+它比 TDD 多的就是这三点：
 
 1. **同一条命令、同一份报告**：测试结果、浏览器检查、截图清单并排放在一起，不靠人拼。
 2. **问「看得见吗」**：对容器做底色不透明度、命中率、文字对比度的确定性检查 —— 这是 jsdom 单测的结构盲区。
@@ -109,8 +113,8 @@ tdd-plus               # 逻辑层 → 像素层 → 报告 + 待看图清单
 
 | 场景 | 逻辑层 | 像素层 | 结果 |
 |---|---|---|---|
-| demo · good.html | 477 ms · 2 passed | 2.2 s · 1 张图 · 0 issue | pass（2.7 s） |
-| demo · bad.html | 510 ms · 2 passed | 2.3 s · 1 张图 · 2 issue（`SURFACE_MAYBE_TRANSPARENT` + `LOW_CONTRAST`） | fail（单测却是全绿；2.8 s） |
+| demo · good.html | 502 ms · 2 passed | 2.3 s · 1 张图 · 0 issue | pass（2.8 s） |
+| demo · bad.html | 513 ms · 2 passed | 2.3 s · 1 张图 · 2 issue（`SURFACE_MAYBE_TRANSPARENT` + `LOW_CONTRAST`） | fail（单测却是全绿；2.8 s） |
 | 真实项目复验（Next 页面） | 2.1 s · 9 passed（子集） | 8.7 s · 3 张图 · 0 issue | pass |
 
 ![benchmark](docs/assets/benchmark.svg)
