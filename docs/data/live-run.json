@@ -1,0 +1,17 @@
+{
+  "note": "真实项目复验（2026-12-19，本地 dev server）：逻辑层只跑了 9 条单测的子集；像素层真浏览器走两个桌面状态 + 一个窄屏页面",
+  "verdict": "pass",
+  "durationMs": 10759,
+  "logic": { "status": "pass", "ms": 2072, "passed": 9, "line": "Tests  9 passed (9)" },
+  "visual": {
+    "status": "pass",
+    "ms": 8684,
+    "shots": 3,
+    "issues": 0,
+    "warnings": 0,
+    "checks": [
+      { "viewport": "1280x720", "name": "cards", "selector": ".ih-drawer", "alpha": 1, "hit": 1, "texts": 44 },
+      { "viewport": "1280x720", "name": "interaction", "selector": ".ih-drawer", "alpha": 1, "hit": 1, "texts": 40 }
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>tdd-all demo — good.html（修好的抽屉）</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; font: 16px/1.9 "Microsoft YaHei", "PingFang SC", sans-serif; color: #2a2118; background: #efe6d3; }
+  .page { max-width: 720px; }
+  .page p { margin: 0 0 10px; }
+  /* 全站主题规则：任何 <header> 都会被染成深色玻璃 —— 抽屉头部必须避开这个标签 */
+  header { background: rgba(2, 6, 23, 0.74); backdrop-filter: blur(14px) saturate(160%); }
+  .drawer { position: fixed; top: 24px; right: 24px; width: 420px; max-height: 640px; overflow: auto; z-index: 70;
+    border-radius: 14px; border: 1px solid rgba(120, 98, 66, 0.30); box-shadow: 0 14px 34px rgba(74, 54, 31, 0.14);
+    background-color: #efe6d3;
+    background-image: linear-gradient(180deg, rgba(181, 122, 79, 0.06), rgba(242, 234, 217, 0) 120px); }
+  .panel-head { padding: 14px 14px 4px; }
+  .panel-head h2 { margin: 0; font-size: 18px; color: #2a2118; }
+  .sub { margin: 4px 0 0; font-size: 12px; color: #5f5442; }
+  .drawer-body { padding: 12px; display: grid; gap: 10px; }
+  .card { padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(120, 98, 66, 0.25); background: #fff8ea; }
+  .card h3 { margin: 0 0 4px; font-size: 15px; color: #2a2118; }
+  .card small { color: #8a7960; font-size: 12px; }
+</style>
+</head>
+<body>
+  <div class="page">
+    <h1>正文正文正文</h1>
+    <p>底下那一层是正文。底下那一层是正文。底下那一层是正文。底下那一层是正文。底下那一层是正文。底下那一层是正文。</p>
+    <p>底下那一层是正文。底下那一层是正文。底下那一层是正文。底下那一层是正文。底下那一层是正文。底下那一层是正文。</p>
+    <p>底下那一层是正文。底下那一层是正文。底下那一层是正文。底下那一层是正文。底下那一层是正文。底下那一层是正文。</p>
+  </div>
+  <aside class="drawer">
+    <div class="panel-head"><h2>互 动</h2><p class="sub">选一个人，点角色卡进互动页</p></div>
+    <div class="drawer-body">
+      <div class="card"><h3>小满 · 我自己</h3><small>揽月殿 · 女性</small></div>
+      <div class="card"><h3>阿青 · 在场</h3><small>性别待确认</small></div>
+      <div class="card"><h3>老周 · 在场</h3><small>性别待确认</small></div>
+    </div>
+  </aside>
+</body>
+</html>

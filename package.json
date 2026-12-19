@@ -1,0 +1,44 @@
+{
+  "name": "tdd-all",
+  "version": "0.1.0",
+  "description": "TDD 的闭环验收器：一条命令跑完项目测试（逻辑层）+ 真浏览器视觉闸门（像素层），生成待看图的验收报告。",
+  "type": "module",
+  "bin": {
+    "tdd-all": "bin/tdd-all.mjs",
+    "ui-visual-gate": "bin/ui-visual-gate.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "skill",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node scripts/selftest.mjs",
+    "bench": "node bench/benchmark.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "playwright-core": "^1.61.0"
+  },
+  "license": "MIT",
+  "keywords": [
+    "tdd",
+    "visual-regression",
+    "playwright",
+    "cli",
+    "ai-agent",
+    "screenshot",
+    "ui-testing",
+    "acceptance"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/huanweide/tdd-all.git"
+  },
+  "homepage": "https://github.com/huanweide/tdd-all#readme"
+}

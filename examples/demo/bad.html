@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>tdd-all demo — bad.html（出过事的那类抽屉）</title>
+<style>
+  :root { --surface-1: rgba(58, 44, 24, 0.030); } /* 名字像实色，其实是 3% 水洗墨 */
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; font: 16px/1.9 "Microsoft YaHei", "PingFang SC", sans-serif; color: #2a2118; background: #efe6d3; }
+  .page { max-width: 720px; }
+  .page p { margin: 0 0 10px; }
+  header { background: rgba(2, 6, 23, 0.74); backdrop-filter: blur(14px) saturate(160%); }
+  .drawer { position: fixed; top: 24px; right: 24px; width: 420px; max-height: 640px; overflow: auto; z-index: 70;
+    border-radius: 14px; border: 1px solid rgba(120, 98, 66, 0.30); box-shadow: 0 14px 34px rgba(74, 54, 31, 0.14);
+    background: linear-gradient(180deg, rgba(181, 122, 79, 0.07), transparent 120px), var(--surface-1, #f7efe0); }
+  .drawer-body { padding: 12px; display: grid; gap: 10px; }
+  .card { padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(120, 98, 66, 0.25); background: #fff8ea; }
+  .card h3 { margin: 0 0 4px; font-size: 15px; }
+  .card small { color: #8a7960; font-size: 12px; }
+  .sub { margin: 4px 0 0; padding: 0 12px 10px; font-size: 12px; color: #5f5442; }
+</style>
+</head>
+<body>
+  <div class="page">
+    <h1>正文正文正文</h1>
+    <p>底下那一层是正文。底下那一层是正文。底下那一层是正文。底下那一层是正文。底下那一层是正文。底下那一层是正文。</p>
+    <p>底下那一层是正文。底下那一层是正文。底下那一层是正文。底下那一层是正文。底下那一层是正文。底下那一层是正文。</p>
+    <p>底下那一层是正文。底下那一层是正文。底下那一层是正文。底下那一层是正文。底下那一层是正文。底下那一层是正文。</p>
+  </div>
+  <aside class="drawer">
+    <!-- 语义上「头部」就该用 <header>……但全站 header 规则会把它染成深色玻璃 -->
+    <header class="ih-head"><h2>互 动</h2><p class="sub">选一个人，点角色卡进互动页</p></header>
+    <div class="drawer-body">
+      <div class="card"><h3>小满 · 我自己</h3><small>揽月殿 · 女性</small></div>
+      <div class="card"><h3>阿青 · 在场</h3><small>性别待确认</small></div>
+      <div class="card"><h3>老周 · 在场</h3><small>性别待确认</small></div>
+    </div>
+  </aside>
+</body>
+</html>

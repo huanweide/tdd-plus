@@ -1,0 +1,6 @@
+node_modules/
+.tdd-all/
+visual-out/
+*.log
+examples/demo/out/
+examples/demo/out-bad/

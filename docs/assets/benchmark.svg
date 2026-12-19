@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="440" viewBox="0 0 980 440" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif">
+<defs><filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#3a2f20" flood-opacity="0.10"/></filter></defs>
+<rect width="980" height="440" fill="#fbf7ee"/>
+<rect x="0" y="0" width="980" height="6" fill="#b5733f"/>
+<text x="34" y="46" font-size="24" font-weight="700" fill="#2a2118">tdd-all 实测数据</text>
+<text x="34" y="68" font-size="12.5" fill="#7a6a55">2026-12-19 · Windows_NT 10.0.26100 · Node v24.15.0 · 系统 Chrome headless（真跑，不是示意）</text>
+<rect x="34" y="92" width="430" height="312" rx="12" fill="#fffdf8" stroke="#e6dcc8" filter="url(#sh)"/>
+<text x="54" y="122" font-size="15" font-weight="700" fill="#2a2118">检出问题数（像素层 issue 数）</text>
+<text x="54" y="142" font-size="12" fill="#7a6a55">坏样例的 2 个 issue：底色透出（可疑）+ 文字看不清</text>
+<line x1="58" y1="350" x2="440" y2="350" stroke="#eadfca" stroke-dasharray="3 4"/>
+<text x="52" y="354" font-size="11" fill="#9a8a74" text-anchor="end">0</text>
+<line x1="58" y1="266" x2="440" y2="266" stroke="#eadfca" stroke-dasharray="3 4"/>
+<text x="52" y="270" font-size="11" fill="#9a8a74" text-anchor="end">1</text>
+<line x1="58" y1="182" x2="440" y2="182" stroke="#eadfca" stroke-dasharray="3 4"/>
+<text x="52" y="186" font-size="11" fill="#9a8a74" text-anchor="end">2</text>
+<rect x="69.66666666666667" y="182" width="72" height="168" rx="6" fill="#c0392b" opacity="0.92"/>
+<text x="105.66666666666667" y="173" font-size="20" font-weight="700" fill="#c0392b" text-anchor="middle">2</text>
+<text x="105.66666666666667" y="370" font-size="12" fill="#5b4d3c" text-anchor="middle">bad.html（故意做坏）</text>
+<rect x="213" y="348" width="72" height="2" rx="6" fill="#2e7d5b" opacity="0.35"/>
+<text x="249" y="339" font-size="20" font-weight="700" fill="#2e7d5b" text-anchor="middle">0</text>
+<text x="249" y="370" font-size="12" fill="#5b4d3c" text-anchor="middle">good.html（已修好）</text>
+<rect x="356.33333333333337" y="348" width="72" height="2" rx="6" fill="#2e7d5b" opacity="0.35"/>
+<text x="392.33333333333337" y="339" font-size="20" font-weight="700" fill="#2e7d5b" text-anchor="middle">0</text>
+<text x="392.33333333333337" y="370" font-size="12" fill="#5b4d3c" text-anchor="middle">真实项目复验</text>
+<text x="54" y="392" font-size="11.5" fill="#8a7a64">bad → exit 1；good / 真实项目 → exit 0（程序能测的过了）</text>
+<rect x="492" y="92" width="454" height="312" rx="12" fill="#fffdf8" stroke="#e6dcc8" filter="url(#sh)"/>
+<text x="512" y="122" font-size="15" font-weight="700" fill="#2a2118">耗时（秒）· 逻辑层 + 像素层</text>
+<rect x="512" y="134" width="12" height="10" rx="2" fill="#4a6fa5"/><text x="530" y="143" font-size="11.5" fill="#5b4d3c">逻辑层（项目测试）</text>
+<rect x="662" y="134" width="12" height="10" rx="2" fill="#c98a3c"/><text x="680" y="143" font-size="11.5" fill="#5b4d3c">像素层（真浏览器）</text>
+<text x="512" y="200" font-size="12.5" fill="#3d3225">demo · good.html</text>
+<rect x="620" y="184" width="12.348" height="24" rx="4" fill="#4a6fa5"/>
+<rect x="632.348" y="184" width="59.38036363636364" height="24" rx="4" fill="#c98a3c"/>
+<text x="699.7283636363636" y="200" font-size="12.5" font-weight="700" fill="#2a2118">3.1s</text>
+<text x="512" y="266" font-size="12.5" fill="#3d3225">demo · bad.html</text>
+<rect x="620" y="250" width="11.133818181818182" height="24" rx="4" fill="#4a6fa5"/>
+<rect x="631.1338181818181" y="250" width="56.310545454545455" height="24" rx="4" fill="#c98a3c"/>
+<text x="695.4443636363636" y="266" font-size="12.5" font-weight="700" fill="#2a2118">2.9s</text>
+<text x="512" y="332" font-size="12.5" fill="#3d3225">真实项目复验</text>
+<rect x="620" y="316" width="47.467636363636366" height="24" rx="4" fill="#4a6fa5"/>
+<rect x="667.4676363636364" y="316" width="198.94254545454544" height="24" rx="4" fill="#c98a3c"/>
+<text x="874.4101818181819" y="332" font-size="12.5" font-weight="700" fill="#2a2118">10.8s</text>
+<text x="512" y="382" font-size="11.5" fill="#8a7a64">真实复验：逻辑层只跑 9 条子集，像素层 2 状态 + 1 窄屏；demo 逻辑层 2 条</text>
+<text x="34" y="428" font-size="11.5" fill="#9a8a74">数据来源：docs/data/benchmark.json · 重新生成：npm run bench</text>
+</svg>

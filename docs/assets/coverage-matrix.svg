@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="452" viewBox="0 0 980 452" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif">
+  <rect width="980" height="452" fill="#fbf7ee"/>
+  <rect x="0" y="0" width="980" height="6" fill="#b5733f"/>
+  <text x="34" y="46" font-size="24" font-weight="700" fill="#2a2118">三层各管什么：覆盖矩阵</text>
+  <text x="34" y="68" font-size="12.5" fill="#7a6a55">全绿通过 ≠ 交付：每一层都要有它的证据</text>
+
+  <!-- header -->
+  <rect x="24" y="86" width="932" height="34" rx="8" fill="#f0e7d2"/>
+  <text x="44" y="108" font-size="13" font-weight="700" fill="#5b4d3c">问题类型</text>
+  <text x="520" y="108" font-size="13" font-weight="700" fill="#5b4d3c" text-anchor="middle">TDD 逻辑测试</text>
+  <text x="668" y="108" font-size="13" font-weight="700" fill="#5b4d3c" text-anchor="middle">像素层（程序测）</text>
+  <text x="845" y="108" font-size="13" font-weight="700" fill="#5b4d3c" text-anchor="middle">人眼层（逐张看图）</text>
+
+  <!-- rows -->
+  <g font-size="13.5">
+    <rect x="24" y="126" width="932" height="44" rx="8" fill="#fffdf8" stroke="#eadfca"/>
+    <text x="44" y="153" fill="#2a2118">函数 / 状态 / 接口逻辑错</text>
+    <circle cx="520" cy="148" r="13" fill="#e3f2ea"/><text x="520" y="153" text-anchor="middle" fill="#1f6b4a" font-weight="700">✓</text>
+    <text x="668" y="153" text-anchor="middle" fill="#b0a48e">—</text>
+    <text x="845" y="153" text-anchor="middle" fill="#b0a48e">—</text>
+
+    <rect x="24" y="176" width="932" height="44" rx="8" fill="#fffdf8" stroke="#eadfca"/>
+    <text x="44" y="203" fill="#2a2118">弹层透明、透底、被别的元素盖住</text>
+    <text x="520" y="203" text-anchor="middle" fill="#b0a48e">—</text>
+    <circle cx="668" cy="198" r="13" fill="#e3f2ea"/><text x="668" y="203" text-anchor="middle" fill="#1f6b4a" font-weight="700">✓</text>
+    <text x="845" y="203" text-anchor="middle" fill="#b0a48e">—</text>
+
+    <rect x="24" y="226" width="932" height="44" rx="8" fill="#fffdf8" stroke="#eadfca"/>
+    <text x="44" y="253" fill="#2a2118">文字与底色的对比度不够</text>
+    <text x="520" y="253" text-anchor="middle" fill="#b0a48e">—</text>
+    <circle cx="668" cy="248" r="13" fill="#e3f2ea"/><text x="668" y="253" text-anchor="middle" fill="#1f6b4a" font-weight="700">✓</text>
+    <text x="845" y="253" text-anchor="middle" fill="#b0a48e">—</text>
+
+    <rect x="24" y="276" width="932" height="44" rx="8" fill="#fffdf8" stroke="#eadfca"/>
+    <text x="44" y="303" fill="#2a2118">页面运行时 JS 报错 / 控制台错误</text>
+    <text x="520" y="303" text-anchor="middle" fill="#b0a48e">—</text>
+    <circle cx="668" cy="298" r="13" fill="#e3f2ea"/><text x="668" y="303" text-anchor="middle" fill="#1f6b4a" font-weight="700">✓</text>
+    <text x="845" y="303" text-anchor="middle" fill="#b0a48e">—</text>
+
+    <rect x="24" y="326" width="932" height="44" rx="8" fill="#fffdf8" stroke="#eadfca"/>
+    <text x="44" y="353" fill="#2a2118">按钮点不到 / 目标缺失 / 操作步骤走不通</text>
+    <text x="520" y="353" text-anchor="middle" fill="#8a6a1f" font-weight="700">部分</text>
+    <circle cx="668" cy="348" r="13" fill="#e3f2ea"/><text x="668" y="353" text-anchor="middle" fill="#1f6b4a" font-weight="700">✓</text>
+    <text x="845" y="353" text-anchor="middle" fill="#b0a48e">—</text>
+
+    <rect x="24" y="376" width="932" height="44" rx="8" fill="#fffdf8" stroke="#eadfca"/>
+    <text x="44" y="403" fill="#2a2118">叠字、错位、截断、难看、图文不符</text>
+    <text x="520" y="403" text-anchor="middle" fill="#b0a48e">—</text>
+    <text x="668" y="403" text-anchor="middle" fill="#b0a48e">—</text>
+    <circle cx="845" cy="398" r="13" fill="#e3f2ea"/><text x="845" y="403" text-anchor="middle" fill="#1f6b4a" font-weight="700">✓</text>
+  </g>
+  <text x="34" y="440" font-size="11.5" fill="#9a8a74">✓ 能可靠抓到 · 部分 只在已写了对应测试时 · — 不归这一层管（左两列靠程序，右一列只能靠你看图）</text>
+</svg>

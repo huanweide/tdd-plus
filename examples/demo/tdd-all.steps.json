@@ -1,0 +1,4 @@
+[
+  { "waitFor": ".drawer" },
+  { "shot": "drawer", "check": [".drawer"] }
+]
