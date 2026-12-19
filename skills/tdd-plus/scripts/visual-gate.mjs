@@ -18,7 +18,7 @@ export class UsageError extends Error {}
 export function loadPlaywright() {
   const appdata = process.env.APPDATA || "";
   const cands = [
-    process.env.WHOLEPROOF_PLAYWRIGHT,
+    process.env.TDD_PLUS_PLAYWRIGHT,
     process.env.UI_GATE_PLAYWRIGHT,
     "playwright-core",
     "playwright",
@@ -31,12 +31,12 @@ export function loadPlaywright() {
       /* try next */
     }
   }
-  throw new UsageError("找不到 playwright-core。装一个：npm i -g playwright-core（或设 WHOLEPROOF_PLAYWRIGHT=<模块目录>）");
+  throw new UsageError("找不到 playwright-core。装一个：npm i -g playwright-core（或设 TDD_PLUS_PLAYWRIGHT=<模块目录>）");
 }
 
 export function findBrowser() {
   const cands = [
-    process.env.WHOLEPROOF_CHROME,
+    process.env.TDD_PLUS_CHROME,
     process.env.UI_GATE_CHROME,
     "C:/Program Files/Google/Chrome/Application/chrome.exe",
     "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe",

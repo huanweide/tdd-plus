@@ -1,8 +1,8 @@
-// ui-visual-gate 兼容的独立命令行（wholeproof visual 也用它）
+// ui-visual-gate 兼容的独立命令行（tdd-plus visual 也用它）
 import { runVisualGate, printVisualSummary, UsageError } from "./visual-gate.mjs";
 
 export function visualUsage() {
-  return `ui-visual-gate — UI 视觉验收闸门（wholeproof visual 同款）
+  return `ui-visual-gate — UI 视觉验收闸门（tdd-plus visual 同款）
 
 用法：
   ui-visual-gate --url <URL> [选项]

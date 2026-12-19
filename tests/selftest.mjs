@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// wholeproof 自测（端到端）：真实跑 CLI，不 mock。
+// tdd-plus 自测（端到端）：真实跑 CLI，不 mock。
 // 用法：node scripts/selftest.mjs
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -8,9 +8,9 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const bin = path.join(root, "skills", "wholeproof", "scripts", "wholeproof.mjs");
-const visualBin = path.join(root, "skills", "wholeproof", "scripts", "ui-visual-gate.mjs");
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "wholeproof-selftest-"));
+const bin = path.join(root, "skills", "tdd-plus", "scripts", "tdd-plus.mjs");
+const visualBin = path.join(root, "skills", "tdd-plus", "scripts", "ui-visual-gate.mjs");
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "tdd-plus-selftest-"));
 const goodUrl = pathToFileURL(path.join(root, "examples", "demo", "good.html")).href;
 
 let failed = 0;
@@ -24,13 +24,13 @@ function run(args, opts = {}) {
 }
 function writeConfig(dir, cfg) {
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, "wholeproof.config.json"), JSON.stringify(cfg, null, 2), "utf8");
+  fs.writeFileSync(path.join(dir, "tdd-plus.config.json"), JSON.stringify(cfg, null, 2), "utf8");
 }
 
 console.log("1) --help / --version");
 {
   const h = run(["--help"]);
-  check(h.status === 0 && h.out.includes("wholeproof"), "--help 退出 0 且有说明");
+  check(h.status === 0 && h.out.includes("tdd-plus"), "--help 退出 0 且有说明");
 }
 
 console.log("2) 示例工程（good.html）→ 应 PASS");
@@ -54,7 +54,7 @@ console.log("2) 示例工程（good.html）→ 应 PASS");
 console.log("3) 示例工程（bad.html）→ 应 FAIL（逻辑层仍 pass，像素层 2 个 issue）");
 {
   const demo = path.join(root, "examples", "demo");
-  const r = run(["--cwd", demo, "--config", "wholeproof.bad.config.json", "--out", path.join(tmp, "demo-bad")]);
+  const r = run(["--cwd", demo, "--config", "tdd-plus.bad.config.json", "--out", path.join(tmp, "demo-bad")]);
   check(r.status === 1, `exit 1（实际 ${r.status}）`);
   const rep = JSON.parse(fs.readFileSync(path.join(tmp, "demo-bad", "report.json"), "utf8"));
   const codes = (rep.visual?.issues || []).map((i) => i.code);
@@ -86,7 +86,7 @@ console.log("5) 边界：未知子命令 / 配置缺失 / 坏 JSON → exit 2");
   check(run(["--cwd", path.join(tmp, "nowhere")]).status === 2, "找不到配置 exit 2");
   const dir = path.join(tmp, "badjson");
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, "wholeproof.config.json"), "{ not json", "utf8");
+  fs.writeFileSync(path.join(dir, "tdd-plus.config.json"), "{ not json", "utf8");
   check(run(["--cwd", dir]).status === 2, "坏 JSON exit 2");
 }
 

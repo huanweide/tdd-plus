@@ -1,17 +1,19 @@
-# Wholeproof
+# TDD++ · tdd-plus
 
-**TDD 证明逻辑。Wholeproof 证明整件事真的能用。**
+**TDD 证明逻辑。TDD++ 证明整件事真的能用。**
+
+> 仓库、命令、skill 名都叫 `tdd-plus`（GitHub 与 npm 名称不允许 `+`）；`TDD++` 是它的品牌写法。
 
 一个给 coding agent（Claude Code · Cursor · Codex · DSH …）的 skill：一条命令跑三层验收 —— 你项目自己的测试、一个真浏览器、你自己的眼睛。三层都过了，才准说「修好了」。
 
-`MIT` · `Node ≥ 18` · `系统 Chrome / Edge` · `npx skills add huanweide/wholeproof`
+`MIT` · `Node ≥ 18` · `系统 Chrome / Edge` · `npx skills add huanweide/tdd-plus`
 
 ## 一眼看懂
 
 | 坏样例：单测全绿，抽屉是坏的 | 好样例：单测全绿，抽屉也是好的 |
 |---|---|
 | ![bad](docs/assets/fixture-bad.png) | ![good](docs/assets/fixture-good.png) |
-| 逻辑层 2/2 通过。像素层 2.4 秒：`SURFACE_MAYBE_TRANSPARENT` + `LOW_CONTRAST`（底色不透明度 0.03） | 逻辑层 2/2 通过。像素层 2.3 秒：0 issue |
+| 逻辑层 2/2 通过。像素层 2.3 秒：`SURFACE_MAYBE_TRANSPARENT` + `LOW_CONTRAST`（底色不透明度 0.03） | 逻辑层 2/2 通过。像素层 2.2 秒：0 issue |
 
 ## 它做什么
 
@@ -25,9 +27,9 @@
 
 一次真实的翻车（2026-12-19）：425 个测试文件、5591 条测试全绿，构建通过，接口 200，页面 HTML 200。打开页面 —— 右侧抽屉底色是一层 3% 的透明水洗墨，标题区被全站 `header` 规则染成深色玻璃；深字压深底，对比度 1.51:1，根本看不清。
 
-逻辑测试一条都没抓到。`wholeproof` 像素层在同一个页面上 2 秒内报出两个 issue，并截了图。然后 agent 才用眼睛看见它有多糟。
+逻辑测试一条都没抓到。`tdd-plus` 像素层在同一个页面上 2 秒内报出两个 issue，并截了图。然后 agent 才用眼睛看见它有多糟。
 
-| 问题 | TDD 逻辑测试 | wholeproof 像素层 | 人眼看图 |
+| 问题 | TDD 逻辑测试 | tdd-plus 像素层 | 人眼看图 |
 |---|---|---|---|
 | 函数 / 状态 / 接口错 | ✓ | — | — |
 | 弹层透底 / 被盖住 | — | ✓ `SURFACE_*` / `HIT_OUTSIDE` | — |
@@ -41,40 +43,40 @@
 把这段话交给你的 agent：
 
 ```md
-Install the wholeproof skill for me, then verify this project with it. Follow the instructions at https://raw.githubusercontent.com/huanweide/wholeproof/main/INSTALL.md
+Install the tdd-plus skill for me, then verify this project with it. Follow the instructions at https://raw.githubusercontent.com/huanweide/tdd-plus/main/INSTALL.md
 ```
 
 或者自己装 skill（[`npx skills`](https://github.com/vercel-labs/skills) 会把它装进你的 agent）：
 
 ```bash
-npx skills add huanweide/wholeproof -g
+npx skills add huanweide/tdd-plus -g
 ```
 
-想在命令行直接敲 `wholeproof`，再装一份 CLI（或使用本机 shim）：
+想在命令行直接敲 `tdd-plus`，再装一份 CLI（或使用本机 shim）：
 
 ```bash
-npm i -g github:huanweide/wholeproof
+npm i -g github:huanweide/tdd-plus
 ```
 
 不装任何东西也能跑 —— skill 自带脚本：
 
 ```bash
-node skills/wholeproof/scripts/wholeproof.mjs --help
+node skills/tdd-plus/scripts/tdd-plus.mjs --help
 ```
 
 ## 三步跑起来
 
 ```bash
-wholeproof init          # 生成 wholeproof.config.json + wholeproof.steps.json
+tdd-plus init          # 生成 tdd-plus.config.json + tdd-plus.steps.json
 # 改 test.command、visual.url、visual.check（要体检的容器，如 .ih-drawer）
-wholeproof               # 逻辑层 → 像素层 → 报告 + 待看图清单
+tdd-plus               # 逻辑层 → 像素层 → 报告 + 待看图清单
 ```
 
-- `wholeproof test` 只跑逻辑层 · `wholeproof visual …` 只跑像素层（与 `ui-visual-gate` 同参数）
-- 报告在 `.wholeproof/`：`report.md`、`report.json`、`shots/*.png`；`eyeCheck.looked` 永远是 `false`，**等你看完图才算数**
+- `tdd-plus test` 只跑逻辑层 · `tdd-plus visual …` 只跑像素层（与 `ui-visual-gate` 同参数）
+- 报告在 `.tdd-plus/`：`report.md`、`report.json`、`shots/*.png`；`eyeCheck.looked` 永远是 `false`，**等你看完图才算数**
 - 退出码：`0` 程序能测的都过了 · `1` 有失败 · `2` 用法或环境错误
 
-步骤脚本长这样（`wholeproof.steps.json`）：
+步骤脚本长这样（`tdd-plus.steps.json`）：
 
 ```jsonc
 [
@@ -107,8 +109,8 @@ wholeproof               # 逻辑层 → 像素层 → 报告 + 待看图清单
 
 | 场景 | 逻辑层 | 像素层 | 结果 |
 |---|---|---|---|
-| demo · good.html | 537 ms · 2 passed | 2.3 s · 1 张图 · 0 issue | pass（2.8 s） |
-| demo · bad.html | 533 ms · 2 passed | 2.4 s · 1 张图 · 2 issue（`SURFACE_MAYBE_TRANSPARENT` + `LOW_CONTRAST`） | fail（单测却是全绿；2.9 s） |
+| demo · good.html | 477 ms · 2 passed | 2.2 s · 1 张图 · 0 issue | pass（2.7 s） |
+| demo · bad.html | 510 ms · 2 passed | 2.3 s · 1 张图 · 2 issue（`SURFACE_MAYBE_TRANSPARENT` + `LOW_CONTRAST`） | fail（单测却是全绿；2.8 s） |
 | 真实项目复验（Next 页面） | 2.1 s · 9 passed（子集） | 8.7 s · 3 张图 · 0 issue | pass |
 
 ![benchmark](docs/assets/benchmark.svg)
@@ -121,10 +123,10 @@ wholeproof               # 逻辑层 → 像素层 → 报告 + 待看图清单
 
 ```text
 skills/
-  wholeproof/
+  tdd-plus/
     SKILL.md                 # the skill card: when to run, how to read, the hard rules
     scripts/
-      wholeproof.mjs         # CLI: test → visual → report
+      tdd-plus.mjs         # CLI: test → visual → report
       ui-visual-gate.mjs     # visual layer only
       visual-gate.mjs        # playwright driver + checks
       audit-in-page.mjs      # in-page audit (opacity / hit-test / contrast)

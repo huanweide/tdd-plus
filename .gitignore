@@ -1,5 +1,5 @@
 node_modules/
-.wholeproof/
+.tdd-plus/
 visual-out/
 *.log
 examples/demo/out/

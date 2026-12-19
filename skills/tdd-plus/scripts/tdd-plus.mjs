@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// wholeproof — TDD 证明逻辑，wholeproof 证明整件事能用：逻辑层（项目测试）+ 像素层（真浏览器视觉闸门）+ 人眼层（待看图清单）
+// tdd-plus — TDD 证明逻辑，tdd-plus 证明整件事能用：逻辑层（项目测试）+ 像素层（真浏览器视觉闸门）+ 人眼层（待看图清单）
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -7,12 +7,12 @@ import { loadConfig, resolveUrl, ConfigError, DEFAULT_CONFIG, DEFAULT_STEPS } fr
 import { runTestLayer, printTestSummary } from "./test-layer.mjs";
 import { runVisualGate, UsageError } from "./visual-gate.mjs";
 import { runVisualCli } from "./visual-cli.mjs";
-import { renderReportMarkdown, printWholeproofSummary } from "./report.mjs";
+import { renderReportMarkdown, printTddPlusSummary } from "./report.mjs";
 
 const pkg = { version: "0.2.0" }; // 自包含：装成 skill 后没有 package.json 也能跑
 
 function usage() {
-  return `wholeproof v${pkg.version} — 整体验收：TDD 证明逻辑，wholeproof 证明整件事能用
+  return `tdd-plus v${pkg.version} — 整体验收：TDD 证明逻辑，tdd-plus 证明整件事能用
 
 一条命令跑完三层：
   逻辑层  项目自己的测试命令（vitest / jest / pytest / node:test / 任意命令）
@@ -20,23 +20,23 @@ function usage() {
   人眼层  生成待看图清单（每张 PNG 必须逐张看，CLI 看不出难看/叠字/错位）
 
 用法：
-  wholeproof [run] [选项]          跑配置里的全部层，写 report.json + report.md
-  wholeproof test [选项]           只跑逻辑层
-  wholeproof visual [选项]         只跑像素层（与 ui-visual-gate 同参数）
-  wholeproof init [目录] [--force] 生成 wholeproof.config.json + wholeproof.steps.json 模板
+  tdd-plus [run] [选项]          跑配置里的全部层，写 report.json + report.md
+  tdd-plus test [选项]           只跑逻辑层
+  tdd-plus visual [选项]         只跑像素层（与 ui-visual-gate 同参数）
+  tdd-plus init [目录] [--force] 生成 tdd-plus.config.json + tdd-plus.steps.json 模板
 
 选项（run / test）：
   --cwd <dir>        项目目录（默认当前目录）
-  --config <file>    配置文件（默认 <cwd>/wholeproof.config.json）
+  --config <file>    配置文件（默认 <cwd>/tdd-plus.config.json）
   --no-test          这次不跑逻辑层
   --no-visual        这次不跑像素层
-  --out <dir>        报告目录（覆盖 report.out，默认 .wholeproof）
+  --out <dir>        报告目录（覆盖 report.out，默认 .tdd-plus）
   --json             只把 report.json 打到 stdout
   --url --steps --check --viewports --settle --min-contrast --allow-console --headed  （覆盖 visual 配置）
   --help, --version
 
 退出码：0 通过 / 1 有失败 / 2 用法·配置·环境错误
-配置示例见 examples/demo/wholeproof.config.json
+配置示例见 examples/demo/tdd-plus.config.json
 `;
 }
 
@@ -78,12 +78,12 @@ async function runAll(argv) {
   const a = parseRunArgs(argv);
   const cwd = a.cwd;
   const loaded = loadConfig({ cwd, config: a.config || undefined });
-  if (!loaded.exists) throw new UsageError(`找不到配置文件：${loaded.configPath}\n先跑 wholeproof init 生成模板，或用 --config 指定。`);
+  if (!loaded.exists) throw new UsageError(`找不到配置文件：${loaded.configPath}\n先跑 tdd-plus init 生成模板，或用 --config 指定。`);
   const cfg = loaded.config;
   const dir = loaded.dir;
   const t0 = Date.now();
   const startedAt = new Date(t0).toISOString();
-  const outDir = path.resolve(dir, a.out || cfg.report?.out || ".wholeproof");
+  const outDir = path.resolve(dir, a.out || cfg.report?.out || ".tdd-plus");
   fs.mkdirSync(outDir, { recursive: true });
 
   let logic = null;
@@ -93,7 +93,7 @@ async function runAll(argv) {
     if (!command) {
       logic = { status: "skipped", reason: "未配置 test.command", command: "", durationMs: 0 };
     } else {
-      if (!a.json) console.log(`[wholeproof] 逻辑层：${command}`);
+      if (!a.json) console.log(`[tdd-plus] 逻辑层：${command}`);
       logic = await runTestLayer({ command, cwd, timeoutMs: timeoutForTest(tcfg) });
       if (!a.json) printTestSummary(logic);
     }
@@ -118,7 +118,7 @@ async function runAll(argv) {
       if (!visual) {
         const checks = a.check.length ? a.check : (v.check || v.checks || []);
         try {
-          if (!a.json) console.log(`[wholeproof] 像素层：${resolvedUrl}`);
+          if (!a.json) console.log(`[tdd-plus] 像素层：${resolvedUrl}`);
           const r = await runVisualGate({
             url: resolvedUrl,
             out: path.join(outDir, "shots"),
@@ -149,7 +149,7 @@ async function runAll(argv) {
   const images = (visual?.shots || []).map((s) => ({ viewport: s.viewport, name: s.name, file: s.png, rel: s.rel }));
 
   const report = {
-    tool: "wholeproof",
+    tool: "tdd-plus",
     version: pkg.version,
     name: cfg.name || path.basename(cwd),
     startedAt,
@@ -164,7 +164,7 @@ async function runAll(argv) {
   fs.writeFileSync(path.join(outDir, "report.json"), JSON.stringify(report, null, 2), "utf8");
   fs.writeFileSync(path.join(outDir, "report.md"), renderReportMarkdown(report), "utf8");
   if (a.json) console.log(JSON.stringify(report, null, 2));
-  else printWholeproofSummary(report, outDir);
+  else printTddPlusSummary(report, outDir);
   return verdict === "pass" ? 0 : 1;
 }
 
@@ -174,7 +174,7 @@ async function runTestOnly(argv) {
   if (!loaded.exists) throw new UsageError(`找不到配置文件：${loaded.configPath}`);
   const tcfg = loaded.config.test || {};
   const command = String(tcfg.command || "").trim();
-  if (!command) { console.error("[wholeproof] 配置里没有 test.command"); return 2; }
+  if (!command) { console.error("[tdd-plus] 配置里没有 test.command"); return 2; }
   const logic = await runTestLayer({ command, cwd: a.cwd, timeoutMs: timeoutForTest(tcfg) });
   if (a.json) console.log(JSON.stringify(logic, null, 2));
   else printTestSummary(logic);
@@ -186,13 +186,13 @@ function runInit(argv) {
   const rest = argv.filter((x) => !x.startsWith("-"));
   const dir = path.resolve(rest[0] || process.cwd());
   fs.mkdirSync(dir, { recursive: true });
-  const cfgPath = path.join(dir, "wholeproof.config.json");
-  const stepsPath = path.join(dir, "wholeproof.steps.json");
+  const cfgPath = path.join(dir, "tdd-plus.config.json");
+  const stepsPath = path.join(dir, "tdd-plus.steps.json");
   const wrote = [];
   if (force || !fs.existsSync(cfgPath)) { fs.writeFileSync(cfgPath, JSON.stringify(DEFAULT_CONFIG, null, 2) + "\n", "utf8"); wrote.push(cfgPath); }
   if (force || !fs.existsSync(stepsPath)) { fs.writeFileSync(stepsPath, JSON.stringify(DEFAULT_STEPS, null, 2) + "\n", "utf8"); wrote.push(stepsPath); }
-  console.log(wrote.length ? "[wholeproof] 已写入：\n  " + wrote.join("\n  ") : "[wholeproof] 两个文件都已存在（要覆盖加 --force）");
-  console.log("\n下一步：\n  1) 改 wholeproof.config.json：test.command、visual.url、visual.check（要体检的容器选择器）\n  2) 改 wholeproof.steps.json：打开 → 点击 → 截图/体检 的步骤\n  3) 运行 wholeproof");
+  console.log(wrote.length ? "[tdd-plus] 已写入：\n  " + wrote.join("\n  ") : "[tdd-plus] 两个文件都已存在（要覆盖加 --force）");
+  console.log("\n下一步：\n  1) 改 tdd-plus.config.json：test.command、visual.url、visual.check（要体检的容器选择器）\n  2) 改 tdd-plus.steps.json：打开 → 点击 → 截图/体检 的步骤\n  3) 运行 tdd-plus");
   return 0;
 }
 
@@ -206,13 +206,13 @@ async function main() {
   if (cmd === "init") return runInit(argv);
   if (cmd === "test") return await runTestOnly(argv);
   if (cmd === "run") return await runAll(argv);
-  console.error(`[wholeproof] 不认识的子命令：${cmd}\n`);
+  console.error(`[tdd-plus] 不认识的子命令：${cmd}\n`);
   console.error(usage());
   return 2;
 }
 
 main().then((code) => process.exit(code)).catch((e) => {
-  console.error("[wholeproof] " + (e && e.message ? e.message : e));
+  console.error("[tdd-plus] " + (e && e.message ? e.message : e));
   if (!(e instanceof UsageError) && !(e instanceof ConfigError) && e && e.stack) console.error(e.stack);
   process.exit(2);
 });

@@ -1,11 +1,11 @@
 {
-  "name": "wholeproof",
+  "name": "tdd-plus",
   "version": "0.2.0",
-  "description": "TDD proves the logic. Wholeproof proves the whole thing works: project tests + a real browser + your eyes.",
+  "description": "TDD proves the logic. TDD++ proves the whole thing works: project tests + a real browser + your eyes.",
   "type": "module",
   "bin": {
-    "wholeproof": "skills/wholeproof/scripts/wholeproof.mjs",
-    "ui-visual-gate": "skills/wholeproof/scripts/ui-visual-gate.mjs"
+    "tdd-plus": "skills/tdd-plus/scripts/tdd-plus.mjs",
+    "ui-visual-gate": "skills/tdd-plus/scripts/ui-visual-gate.mjs"
   },
   "files": [
     "skills",
@@ -38,7 +38,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/huanweide/wholeproof.git"
+    "url": "https://github.com/huanweide/tdd-plus.git"
   },
-  "homepage": "https://github.com/huanweide/wholeproof#readme"
+  "homepage": "https://github.com/huanweide/tdd-plus#readme"
 }

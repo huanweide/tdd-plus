@@ -1,9 +1,9 @@
 {
-  "name": "wholeproof demo",
+  "name": "tdd-plus demo",
   "test": { "command": "npm test" },
   "visual": {
     "url": "./good.html",
-    "steps": "wholeproof.steps.json",
+    "steps": "tdd-plus.steps.json",
     "check": [".drawer"]
   },
   "report": { "out": "out" }

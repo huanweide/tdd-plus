@@ -1,17 +1,19 @@
-# Wholeproof
+# TDD++ · tdd-plus
 
-**TDD proves the logic. Wholeproof proves the whole thing works.**
+**TDD proves the logic. TDD++ proves the whole thing works.**
+
+> The repo, CLI and skill are all named `tdd-plus` (GitHub and npm don't allow `+`); `TDD++` is the brand spelling.
 
 A skill for coding agents (Claude Code · Cursor · Codex · DSH …). One command runs three layers of acceptance: your project's own tests, a real browser, and your own eyes. Only when all three pass may the agent say "done".
 
-`MIT` · `Node ≥ 18` · `system Chrome / Edge` · `npx skills add huanweide/wholeproof`
+`MIT` · `Node ≥ 18` · `system Chrome / Edge` · `npx skills add huanweide/tdd-plus`
 
 ## At a glance
 
 | Bad example: unit tests green, drawer still broken | Good example: unit tests green, drawer actually fine |
 |---|---|
 | ![bad](docs/assets/fixture-bad.png) | ![good](docs/assets/fixture-good.png) |
-| Logic layer 2/2 passed. Pixel layer, 2.4 s: `SURFACE_MAYBE_TRANSPARENT` + `LOW_CONTRAST` (background alpha 0.03) | Logic layer 2/2 passed. Pixel layer, 2.3 s: 0 issues |
+| Logic layer 2/2 passed. Pixel layer, 2.3 s: `SURFACE_MAYBE_TRANSPARENT` + `LOW_CONTRAST` (background alpha 0.03) | Logic layer 2/2 passed. Pixel layer, 2.2 s: 0 issues |
 
 ## What it does
 
@@ -27,7 +29,7 @@ One real incident (2026-12-19): 425 test files, 5591 tests green, build passed, 
 
 Not a single logic test caught it. The pixel layer flagged two issues in ~2 seconds and saved screenshots. Then the agent looked at them.
 
-| Problem | TDD logic tests | wholeproof pixel layer | Eyes on screenshot |
+| Problem | TDD logic tests | tdd-plus pixel layer | Eyes on screenshot |
 |---|---|---|---|
 | Function / state / API wrong | ✓ | — | — |
 | Drawer transparent / covered | — | ✓ `SURFACE_*` / `HIT_OUTSIDE` | — |
@@ -41,40 +43,40 @@ Not a single logic test caught it. The pixel layer flagged two issues in ~2 seco
 Give this to your agent:
 
 ```md
-Install the wholeproof skill for me, then verify this project with it. Follow the instructions at https://raw.githubusercontent.com/huanweide/wholeproof/main/INSTALL.md
+Install the tdd-plus skill for me, then verify this project with it. Follow the instructions at https://raw.githubusercontent.com/huanweide/tdd-plus/main/INSTALL.md
 ```
 
 Or install the skill yourself ([`npx skills`](https://github.com/vercel-labs/skills) puts it into your agents):
 
 ```bash
-npx skills add huanweide/wholeproof -g
+npx skills add huanweide/tdd-plus -g
 ```
 
-For a `wholeproof` command on PATH (or keep your local shim):
+For a `tdd-plus` command on PATH (or keep your local shim):
 
 ```bash
-npm i -g github:huanweide/wholeproof
+npm i -g github:huanweide/tdd-plus
 ```
 
 Or run the script bundled in the skill:
 
 ```bash
-node skills/wholeproof/scripts/wholeproof.mjs --help
+node skills/tdd-plus/scripts/tdd-plus.mjs --help
 ```
 
 ## Three steps
 
 ```bash
-wholeproof init          # writes wholeproof.config.json + wholeproof.steps.json
+tdd-plus init          # writes tdd-plus.config.json + tdd-plus.steps.json
 # edit test.command, visual.url, visual.check (the container that must be visible, e.g. .ih-drawer)
-wholeproof               # logic → pixel → report + list of screenshots to look at
+tdd-plus               # logic → pixel → report + list of screenshots to look at
 ```
 
-- `wholeproof test` runs only the logic layer · `wholeproof visual …` runs only the pixel layer (same flags as `ui-visual-gate`)
-- Reports go to `.wholeproof/`: `report.md`, `report.json`, `shots/*.png`. `eyeCheck.looked` is always `false` — it only counts once you've looked.
+- `tdd-plus test` runs only the logic layer · `tdd-plus visual …` runs only the pixel layer (same flags as `ui-visual-gate`)
+- Reports go to `.tdd-plus/`: `report.md`, `report.json`, `shots/*.png`. `eyeCheck.looked` is always `false` — it only counts once you've looked.
 - Exit codes: `0` everything the program can check passed · `1` something failed · `2` usage/environment error
 
-A steps file (`wholeproof.steps.json`) looks like:
+A steps file (`tdd-plus.steps.json`) looks like:
 
 ```jsonc
 [
@@ -107,8 +109,8 @@ Three differences:
 
 | Case | Logic layer | Pixel layer | Verdict |
 |---|---|---|---|
-| demo · good.html | 537 ms · 2 passed | 2.3 s · 1 shot · 0 issues | pass (2.8 s) |
-| demo · bad.html | 533 ms · 2 passed | 2.4 s · 1 shot · 2 issues (`SURFACE_MAYBE_TRANSPARENT` + `LOW_CONTRAST`) | fail — with logic tests all green (2.9 s) |
+| demo · good.html | 477 ms · 2 passed | 2.2 s · 1 shot · 0 issues | pass (2.7 s) |
+| demo · bad.html | 510 ms · 2 passed | 2.3 s · 1 shot · 2 issues (`SURFACE_MAYBE_TRANSPARENT` + `LOW_CONTRAST`) | fail — with logic tests all green (2.8 s) |
 | Real project re-check (Next page) | 2.1 s · 9 passed (subset) | 8.7 s · 3 shots · 0 issues | pass |
 
 ![benchmark](docs/assets/benchmark.svg)
@@ -119,10 +121,10 @@ Self-test: `npm test` runs 24 end-to-end checks (help, logic pass/fail, pixel go
 
 ```text
 skills/
-  wholeproof/
+  tdd-plus/
     SKILL.md                 # the skill card: when to run, how to read, the hard rules
     scripts/
-      wholeproof.mjs         # CLI: test → visual → report
+      tdd-plus.mjs         # CLI: test → visual → report
       ui-visual-gate.mjs     # visual layer only
       visual-gate.mjs        # playwright driver + checks
       audit-in-page.mjs      # in-page audit (opacity / hit-test / contrast)
