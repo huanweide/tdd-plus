@@ -1,4 +1,4 @@
-// 读 tdd-all.config.json 的小工具
+// 读 wholeproof.config.json 的小工具
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -6,7 +6,7 @@ import { pathToFileURL } from "node:url";
 export class ConfigError extends Error {}
 
 export function loadConfig({ cwd = process.cwd(), config } = {}) {
-  const configPath = config ? path.resolve(cwd, config) : path.join(cwd, "tdd-all.config.json");
+  const configPath = config ? path.resolve(cwd, config) : path.join(cwd, "wholeproof.config.json");
   if (!fs.existsSync(configPath)) return { exists: false, configPath, dir: cwd, config: {} };
   let raw;
   try {
@@ -39,10 +39,10 @@ export const DEFAULT_CONFIG = {
   test: { command: "npm test" },
   visual: {
     url: "http://localhost:3000/",
-    steps: "tdd-all.steps.json",
+    steps: "wholeproof.steps.json",
     check: [".my-drawer"],
     viewports: ["1280x720"],
     minContrast: 3,
   },
-  report: { out: ".tdd-all" },
+  report: { out: ".wholeproof" },
 };

@@ -1,4 +1,4 @@
-// 把一次 tdd-all 运行写成 report.md，并打印控制台摘要
+// 把一次 wholeproof 运行写成 report.md，并打印控制台摘要
 
 export function fmtSec(ms) {
   return `${(Number(ms || 0) / 1000).toFixed(1)}s`;
@@ -15,7 +15,7 @@ export function renderReportMarkdown(report) {
   const logic = report.logic;
   const visual = report.visual;
   const images = report.eyeCheck?.images || [];
-  L.push(`# tdd-all 验收报告 — ${report.name || ""}`.trim());
+  L.push(`# wholeproof 验收报告 — ${report.name || ""}`.trim());
   L.push("");
   L.push(`- **结论：${report.verdict === "pass" ? "PASS（程序能测的通过了——还差逐张看图）" : "FAIL（先修问题，再重跑）"}**`);
   L.push(`- 时间：${report.startedAt} → ${report.finishedAt}（${fmtSec(report.durationMs)}）`);
@@ -95,8 +95,8 @@ export function renderReportMarkdown(report) {
   return L.join("\n");
 }
 
-export function printTddAllSummary(report, outDir, log = console.log) {
-  log("\n== tdd-all ==");
+export function printWholeproofSummary(report, outDir, log = console.log) {
+  log("\n== wholeproof ==");
   const logic = report.logic;
   if (logic) {
     if (logic.status === "skipped") log(`[逻辑] 跳过 — ${logic.reason || ""}`);

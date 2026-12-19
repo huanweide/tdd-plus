@@ -2,7 +2,7 @@
 <defs><filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#3a2f20" flood-opacity="0.10"/></filter></defs>
 <rect width="980" height="440" fill="#fbf7ee"/>
 <rect x="0" y="0" width="980" height="6" fill="#b5733f"/>
-<text x="34" y="46" font-size="24" font-weight="700" fill="#2a2118">tdd-all 实测数据</text>
+<text x="34" y="46" font-size="24" font-weight="700" fill="#2a2118">wholeproof 实测数据</text>
 <text x="34" y="68" font-size="12.5" fill="#7a6a55">2026-12-19 · Windows_NT 10.0.26100 · Node v24.15.0 · 系统 Chrome headless（真跑，不是示意）</text>
 <rect x="34" y="92" width="430" height="312" rx="12" fill="#fffdf8" stroke="#e6dcc8" filter="url(#sh)"/>
 <text x="54" y="122" font-size="15" font-weight="700" fill="#2a2118">检出问题数（像素层 issue 数）</text>
@@ -28,13 +28,13 @@
 <rect x="512" y="134" width="12" height="10" rx="2" fill="#4a6fa5"/><text x="530" y="143" font-size="11.5" fill="#5b4d3c">逻辑层（项目测试）</text>
 <rect x="662" y="134" width="12" height="10" rx="2" fill="#c98a3c"/><text x="680" y="143" font-size="11.5" fill="#5b4d3c">像素层（真浏览器）</text>
 <text x="512" y="200" font-size="12.5" fill="#3d3225">demo · good.html</text>
-<rect x="620" y="184" width="12.348" height="24" rx="4" fill="#4a6fa5"/>
-<rect x="632.348" y="184" width="59.38036363636364" height="24" rx="4" fill="#c98a3c"/>
-<text x="699.7283636363636" y="200" font-size="12.5" font-weight="700" fill="#2a2118">3.1s</text>
+<rect x="620" y="184" width="12.30218181818182" height="24" rx="4" fill="#4a6fa5"/>
+<rect x="632.3021818181818" y="184" width="52.75963636363636" height="24" rx="4" fill="#c98a3c"/>
+<text x="693.0618181818181" y="200" font-size="12.5" font-weight="700" fill="#2a2118">2.8s</text>
 <text x="512" y="266" font-size="12.5" fill="#3d3225">demo · bad.html</text>
-<rect x="620" y="250" width="11.133818181818182" height="24" rx="4" fill="#4a6fa5"/>
-<rect x="631.1338181818181" y="250" width="56.310545454545455" height="24" rx="4" fill="#c98a3c"/>
-<text x="695.4443636363636" y="266" font-size="12.5" font-weight="700" fill="#2a2118">2.9s</text>
+<rect x="620" y="250" width="12.210545454545455" height="24" rx="4" fill="#4a6fa5"/>
+<rect x="632.2105454545455" y="250" width="53.950909090909086" height="24" rx="4" fill="#c98a3c"/>
+<text x="694.1614545454546" y="266" font-size="12.5" font-weight="700" fill="#2a2118">2.9s</text>
 <text x="512" y="332" font-size="12.5" fill="#3d3225">真实项目复验</text>
 <rect x="620" y="316" width="47.467636363636366" height="24" rx="4" fill="#4a6fa5"/>
 <rect x="667.4676363636364" y="316" width="198.94254545454544" height="24" rx="4" fill="#c98a3c"/>

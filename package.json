@@ -1,22 +1,22 @@
 {
-  "name": "tdd-all",
-  "version": "0.1.0",
-  "description": "TDD 的闭环验收器：一条命令跑完项目测试（逻辑层）+ 真浏览器视觉闸门（像素层），生成待看图的验收报告。",
+  "name": "wholeproof",
+  "version": "0.2.0",
+  "description": "TDD proves the logic. Wholeproof proves the whole thing works: project tests + a real browser + your eyes.",
   "type": "module",
   "bin": {
-    "tdd-all": "bin/tdd-all.mjs",
-    "ui-visual-gate": "bin/ui-visual-gate.mjs"
+    "wholeproof": "skills/wholeproof/scripts/wholeproof.mjs",
+    "ui-visual-gate": "skills/wholeproof/scripts/ui-visual-gate.mjs"
   },
   "files": [
-    "bin",
-    "src",
-    "skill",
+    "skills",
     "examples",
     "README.md",
+    "README.en.md",
+    "INSTALL.md",
     "LICENSE"
   ],
   "scripts": {
-    "test": "node scripts/selftest.mjs",
+    "test": "node tests/selftest.mjs",
     "bench": "node bench/benchmark.mjs"
   },
   "engines": {
@@ -38,7 +38,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/huanweide/tdd-all.git"
+    "url": "https://github.com/huanweide/wholeproof.git"
   },
-  "homepage": "https://github.com/huanweide/tdd-all#readme"
+  "homepage": "https://github.com/huanweide/wholeproof#readme"
 }

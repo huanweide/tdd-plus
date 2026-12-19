@@ -1,9 +1,9 @@
 {
-  "name": "tdd-all demo (bad.html)",
+  "name": "wholeproof demo (bad.html)",
   "test": { "command": "npm test" },
   "visual": {
     "url": "./bad.html",
-    "steps": "tdd-all.steps.json",
+    "steps": "wholeproof.steps.json",
     "check": [".drawer"]
   },
   "report": { "out": "out-bad" }

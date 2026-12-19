@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 实测基准：真跑 tdd-all（系统 Chrome headless），产出
+// 实测基准：真跑 wholeproof（系统 Chrome headless），产出
 //   docs/data/benchmark.json   （机器可读）
 //   docs/assets/benchmark.svg  （README 用的数据图）
 //   docs/assets/fixture-good.png / fixture-bad.png（样例截图）
@@ -10,15 +10,15 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const bin = path.join(root, "bin", "tdd-all.mjs");
+const bin = path.join(root, "skills", "wholeproof", "scripts", "wholeproof.mjs");
 const demo = path.join(root, "examples", "demo");
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "tdd-all-bench-"));
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "wholeproof-bench-"));
 const dataDir = path.join(root, "docs", "data");
 const assetsDir = path.join(root, "docs", "assets");
 fs.mkdirSync(dataDir, { recursive: true });
 fs.mkdirSync(assetsDir, { recursive: true });
 
-function runTddAll(extra) {
+function runWholeproof(extra) {
   const t = Date.now();
   const r = spawnSync(process.execPath, [bin, "--json", ...extra], { encoding: "utf8", timeout: 240000 });
   let rep = null;
@@ -49,8 +49,8 @@ function brief(name, run, outDir) {
 
 const outGood = path.join(tmp, "good");
 const outBad = path.join(tmp, "bad");
-const goodRun = runTddAll(["--cwd", demo, "--out", outGood]);
-const badRun = runTddAll(["--cwd", demo, "--config", "tdd-all.bad.config.json", "--out", outBad]);
+const goodRun = runWholeproof(["--cwd", demo, "--out", outGood]);
+const badRun = runWholeproof(["--cwd", demo, "--config", "wholeproof.bad.config.json", "--out", outBad]);
 const good = brief("demo · good.html", goodRun, outGood);
 const bad = brief("demo · bad.html", badRun, outBad);
 
@@ -88,7 +88,7 @@ p.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewB
 p.push(`<defs><filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#3a2f20" flood-opacity="0.10"/></filter></defs>`);
 p.push(`<rect width="${W}" height="${H}" fill="#fbf7ee"/>`);
 p.push(`<rect x="0" y="0" width="${W}" height="6" fill="#b5733f"/>`);
-p.push(`<text x="34" y="46" font-size="24" font-weight="700" fill="#2a2118">tdd-all 实测数据</text>`);
+p.push(`<text x="34" y="46" font-size="24" font-weight="700" fill="#2a2118">wholeproof 实测数据</text>`);
 p.push(`<text x="34" y="68" font-size="12.5" fill="#7a6a55">${esc(bench.generatedAt.slice(0, 10))} · ${esc(bench.env.platform)} · Node ${esc(bench.env.node)} · 系统 Chrome headless（真跑，不是示意）</text>`);
 
 // Panel A: issues detected

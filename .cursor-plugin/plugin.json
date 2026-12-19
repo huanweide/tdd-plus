@@ -1,0 +1,11 @@
+{
+  "name": "wholeproof",
+  "version": "0.2.0",
+  "description": "TDD proves the logic. Wholeproof proves it works: run the project's tests, drive a real browser against the running app, screenshot it, check container opacity / hit-test / text contrast / console errors, then look at every screenshot.",
+  "author": {
+    "name": "huanweide"
+  },
+  "repository": "https://github.com/huanweide/wholeproof",
+  "keywords": ["tdd", "verification", "visual-regression", "playwright", "ui-testing", "screenshot", "acceptance"],
+  "license": "MIT"
+}
